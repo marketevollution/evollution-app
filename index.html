@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evollution CareClub | Baixe nosso aplicativo</title>
+    <meta name="description" content="Aplicativo oficial da Evollution. Sua experiência de cuidado, agora na palma da sua mão.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-soft: #1a3160;
+            --sand: #EFE9DC;
+            --cream: #F7F3EA;
+            --text-muted: rgba(10, 31, 68, 0.65);
+            --text-subtle: rgba(10, 31, 68, 0.45);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--sand);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .bg-symbol {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vmin;
+            height: 90vmin;
+            max-width: 700px;
+            max-height: 700px;
+            color: var(--navy);
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo-wrapper {
+            margin-bottom: 48px;
+            display: flex;
+            justify-content: center;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .logo-svg {
+            height: 40px;
+            width: auto;
+            color: var(--navy);
+            display: block;
+        }
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            color: var(--navy);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        h1 em {
+            font-style: italic;
+            font-weight: 300;
+        }
+        .subtitle {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        .divider {
+            width: 32px;
+            height: 1px;
+            background: var(--navy);
+            opacity: 0.2;
+            margin: 0 auto 48px;
+            animation: fadeInUp 0.8s ease-out 0.35s both;
+        }
+        .status {
+            font-size: 13px;
+            color: var(--text-subtle);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--navy);
+            opacity: 0.4;
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+        }
+        .buttons {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .buttons.show { display: flex; }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 28px;
+            background: var(--navy);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--navy);
+        }
+        .btn:hover {
+            background: var(--navy-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(10, 31, 68, 0.15);
+        }
+        .btn:active { transform: translateY(0); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+        }
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: var(--cream);
+        }
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.2;
+        }
+        .btn-text small {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+        .btn-text strong {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .footer {
+            margin-top: 56px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 380px) {
+            h1 { font-size: 36px; }
+            .subtitle { font-size: 14px; margin-bottom: 40px; }
+            .logo-svg { height: 34px; }
+        }
+    </style>
+</head>
+<body>
+    <svg class="bg-symbol" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1702.462097 1701.061166" fill="currentColor"><g transform="translate(-150.505660,1850.563492) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+<path d="M9510 18504 c-496 -44 -570 -52 -845 -95 -1602 -251 -3147 -992 -4355 -2088 -420 -381 -842 -848 -1150 -1271 -45 -63 -95 -131 -110 -150 -44 -59 -252 -378 -332 -510 -423 -702 -744 -1469 -949 -2267 -54 -214 -138 -609 -154 -728 -4 -27 -13 -88 -21 -135 -102 -626 -118 -1570 -39 -2224 54 -441 116 -773 215 -1160 413 -1613 1291 -3064 2540 -4197 976 -885 2179 -1545 3455 -1894 478 -130 939 -214 1480 -267 208 -21 282 -23 770 -23 639 0 873 17 1385 101 1100 181 2149 573 3092 1156 1066 659 2006 1580 2675 2618 722 1121 1161 2345 1313 3664 66 579 66 1353 0 1932 -263 2286 -1414 4334 -3234 5757 -740 578 -1599 1041 -2491 1344 -630 213 -1246 344 -1950 414 -178 18 -289 22 -730 24 -286 1 -540 1 -565 -1z m797 -368 c729 -78 1535 -472 2348 -1145 992 -823 2032 -2091 2822 -3441 414 -709 547 -948 746 -1345 728 -1458 1176 -2899 1279 -4115 19 -224 16 -745 -5 -939 -68 -620 -240 -1105 -537 -1515 -602 -831 -1765 -1460 -3402 -1840 -679 -158 -1542 -285 -2218 -326 -91 -5 -232 -15 -315 -21 -228 -16 -1475 -23 -1776 -10 -705 32 -1293 88 -1878 182 -356 56 -752 137 -1084 220 -1431 358 -2487 916 -3084 1629 -444 530 -650 1135 -688 2020 -15 371 44 965 150 1495 238 1184 825 2687 1528 3910 337 586 419 728 469 810 899 1473 1967 2718 3001 3499 720 543 1425 861 2067 931 158 17 418 17 577 1z"/>
+</g></svg>
+    <div class="container">
+        <div class="logo-wrapper">
+            <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1822.382226 371.587469" fill="currentColor"><g transform="translate(-89.570761,748.786638) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+<path d="M2560 7479 c-546 -52 -1063 -366 -1367 -830 -127 -194 -219 -418 -270 -659 -25 -116 -27 -143 -27 -365 0 -225 1 -248 28 -368 138 -638 573 -1149 1169 -1371 245 -91 429 -121 712 -113 215 6 336 26 515 82 931 296 1475 1287 1230 2239 -229 887 -1072 1473 -1990 1385z m360 -100 c91 -24 229 -96 336 -174 168 -122 427 -410 591 -655 140 -210 312 -542 392 -755 96 -257 132 -426 138 -646 5 -146 3 -176 -16 -250 -31 -122 -73 -200 -154 -286 -282 -296 -901 -450 -1671 -412 -520 25 -947 151 -1186 352 -199 167 -270 396 -225 730 50 376 236 820 531 1269 160 243 378 489 549 622 272 210 474 268 715 205z"/>
+<path d="M5747 6693 c-4 -3 -7 -483 -7 -1065 l0 -1058 458 0 c252 0 581 3 731 7 l272 6 -3 151 -3 151 -487 -4 -488 -4 0 347 0 346 380 0 380 0 0 105 0 105 -380 0 -380 0 0 305 0 305 490 0 491 0 -3 153 -3 152 -721 3 c-396 1 -724 -1 -727 -5z"/>
+<path d="M10727 6628 l-207 -70 2 -991 3 -992 220 0 220 0 3 1063 c2 1007 1 1062 -15 1061 -10 0 -111 -32 -226 -71z"/>
+<path d="M11388 6628 l-208 -70 0 -988 c0 -892 2 -988 16 -994 9 -3 110 -6 225 -6 l209 0 0 1065 c0 1008 -1 1065 -17 1064 -10 0 -111 -32 -225 -71z"/>
+<path d="M14920 6680 c-164 -56 -214 -262 -95 -389 102 -109 276 -107 375 5 44 51 60 93 60 161 0 105 -70 197 -174 228 -65 19 -99 18 -166 -5z"/>
+<path d="M13950 6496 c-118 -16 -218 -35 -222 -41 -4 -5 -8 -87 -8 -182 l0 -172 -135 -42 -136 -43 3 -70 3 -71 135 -3 135 -3 0 -447 c0 -486 3 -516 56 -628 40 -85 124 -161 226 -205 76 -33 81 -34 218 -34 149 0 215 14 269 56 26 20 26 23 26 151 0 120 -1 130 -17 123 -45 -17 -122 -27 -165 -21 -62 9 -108 42 -135 96 -23 44 -23 48 -23 477 l0 433 185 0 185 0 0 115 0 115 -185 0 -185 0 0 209 c0 116 -3 212 -7 214 -5 2 -105 -10 -223 -27z"/>
+<path d="M9355 6114 c-242 -48 -447 -208 -545 -428 -52 -117 -65 -187 -65 -351 1 -177 13 -233 82 -375 40 -80 61 -109 137 -185 100 -100 190 -154 326 -197 66 -20 95 -23 240 -23 187 0 230 9 365 77 151 76 258 181 334 328 54 103 81 204 88 332 14 245 -61 453 -222 614 -150 150 -343 225 -573 223 -54 0 -128 -7 -167 -15z m304 -300 c132 -71 201 -234 201 -474 0 -302 -118 -493 -312 -508 -210 -16 -349 187 -349 508 -1 271 98 457 266 501 55 15 140 3 194 -27z"/>
+<path d="M16120 6116 c-250 -53 -436 -198 -540 -421 -58 -124 -75 -207 -74 -365 1 -116 5 -148 28 -223 107 -356 380 -557 756 -557 239 0 406 67 565 225 198 198 272 479 204 780 -6 28 -33 97 -61 155 -44 92 -61 115 -142 195 -77 77 -106 98 -186 138 -52 25 -122 53 -155 62 -83 22 -311 29 -395 11z m260 -282 c81 -24 157 -105 197 -209 73 -188 68 -430 -12 -600 -130 -274 -445 -256 -559 34 -68 175 -60 434 20 598 75 155 206 221 354 177z"/>
+<path d="M18037 6119 c-87 -20 -195 -92 -256 -169 l-40 -51 -3 98 -3 98 -225 0 -225 0 0 -760 0 -760 195 -3 c107 -2 210 0 228 3 l32 6 0 482 0 482 29 61 c54 115 138 174 246 174 74 0 129 -24 172 -73 61 -70 63 -87 63 -639 l0 -498 223 2 222 3 0 560 c0 614 1 604 -62 726 -62 120 -194 221 -333 253 -70 17 -202 19 -263 5z"/>
+<path d="M7269 6023 c233 -639 527 -1431 534 -1440 7 -10 52 -13 164 -13 l154 0 19 43 c14 33 382 1008 531 1410 l28 77 -173 0 -174 0 -22 -67 c-24 -76 -155 -485 -232 -723 -27 -85 -54 -171 -60 -190 l-11 -35 -18 55 c-10 30 -44 138 -77 240 -33 102 -97 300 -142 440 -44 140 -83 261 -85 268 -3 9 -59 12 -235 12 l-230 0 29 -77z"/>
+<path d="M11887 6093 c-12 -11 -8 -1005 4 -1089 6 -43 19 -101 30 -129 45 -122 153 -229 288 -287 73 -32 81 -33 211 -33 l135 0 76 37 c60 30 92 54 148 114 l71 76 0 -106 0 -106 209 0 c115 0 216 3 225 6 14 6 16 82 16 765 l0 759 -225 0 -224 0 -3 -482 -3 -483 -26 -56 c-34 -72 -88 -132 -145 -160 -38 -18 -58 -21 -124 -17 -104 6 -150 35 -188 116 l-27 57 -3 513 -3 512 -218 0 c-120 0 -221 -3 -224 -7z"/>
+<path d="M14802 5338 l3 -763 220 0 220 0 3 763 2 762 -225 0 -225 0 2 -762z"/>
+<path d="M18808 4520 c-83 -44 -132 -151 -109 -236 26 -97 112 -164 208 -164 152 1 256 159 194 295 -19 43 -78 100 -118 116 -42 16 -135 10 -175 -11z m181 -40 c68 -34 103 -119 82 -197 -12 -46 -74 -108 -116 -119 -46 -11 -113 2 -150 30 -47 36 -65 74 -65 139 0 130 132 207 249 147z"/>
+<path d="M18820 4330 l0 -120 25 0 c23 0 25 4 25 43 0 53 4 57 38 48 20 -6 29 -17 38 -47 9 -31 16 -40 37 -42 16 -2 27 2 27 9 0 24 -23 89 -32 89 -5 0 -2 10 6 22 23 32 20 74 -6 98 -17 16 -35 20 -90 20 l-68 0 0 -120z m125 60 c11 -18 -15 -40 -46 -40 -24 0 -29 4 -29 25 0 22 4 25 34 25 19 0 38 -5 41 -10z"/>
+</g></svg>
+        </div>
+        <p class="eyebrow">CareClub</p>
+        <h1>Sua jornada de cuidado, <em>na palma da mão</em>.</h1>
+        <p class="subtitle">Estamos preparando o aplicativo para o seu dispositivo.</p>
+        <div class="divider"></div>
+        <div class="status" id="status">
+            <span class="status-dot"></span>
+            <span>Detectando seu dispositivo...</span>
+        </div>
+        <div class="buttons" id="buttons">
+            <a href="https://apps.apple.com/br/app/evollution-careclub/id6752355914" class="btn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01M12 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/>
+                </svg>
+                <div class="btn-text">
+                    <small>Baixar na</small>
+                    <strong>App Store</strong>
+                </div>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=br.com.evollution.care.club" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.207 12l2.491-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/>
+                </svg>
+                <div class="btn-text">
+                    <small>Disponível no</small>
+                    <strong>Google Play</strong>
+                </div>
+            </a>
+        </div>
+        <p class="footer">EVOLLUTION&nbsp;&nbsp;&middot;&nbsp;&nbsp;CARECLUB</p>
+    </div>
+    <script>
+        (function() {
+            const APP_STORE_URL = "https://apps.apple.com/br/app/evollution-careclub/id6752355914";
+            const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=br.com.evollution.care.club";
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+            const isAndroid = /android/i.test(userAgent);
+            const statusEl = document.getElementById("status");
+            const buttonsEl = document.getElementById("buttons");
+            function showButtons(message) {
+                statusEl.innerHTML = '<span>' + message + '</span>';
+                buttonsEl.classList.add("show");
+            }
+            if (isIOS) {
+                statusEl.innerHTML = '<span class="status-dot"></span><span>Abrindo App Store...</span>';
+                setTimeout(function() { window.location.replace(APP_STORE_URL); }, 600);
+                setTimeout(function() { showButtons("Caso a App Store nao abra, toque abaixo:"); }, 2500);
+            } else if (isAndroid) {
+                statusEl.innerHTML = '<span class="status-dot"></span><span>Abrindo Google Play...</span>';
+                setTimeout(function() { window.location.replace(PLAY_STORE_URL); }, 600);
+                setTimeout(function() { showButtons("Caso o Google Play nao abra, toque abaixo:"); }, 2500);
+            } else {
+                showButtons("Selecione a loja do seu dispositivo:");
+            }
+        })();
+    </script>
+</body>
+</html>
